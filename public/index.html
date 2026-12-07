@@ -203,6 +203,10 @@ html,body{overscroll-behavior:none}
 .stack i:nth-child(2){animation-delay:-1.3s}.stack i:nth-child(3){animation-delay:-2.6s}
 @keyframes float{50%{translate:0 -8px}}
 
+.hero::before{display:none}
+.hero>.hbg{position:absolute;inset:-40px;z-index:0;background:center/cover no-repeat;filter:blur(16px);opacity:.5;pointer-events:none;transition:opacity .4s}
+.hero:hover>.hbg{opacity:.6}
+.hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,#101116b0,#10111633)}
 @media (prefers-reduced-motion:reduce){.item,.stack i{animation:none}.cv,.hero,.btn,.ct{transition:none}}
 </style>
 </head>
@@ -448,6 +452,7 @@ async function renderLib() {
   rm.onclick = e => { e.stopPropagation(); removeItem(m0); };
   acts.append(go, rm);
   info.append(el('h3', '', m0.name.replace(/\.(cbr|cbz|rar|zip)$/i, '')), prow, acts);
+  if (m0.cover) { const u = URL.createObjectURL(m0.cover); coverUrls.push(u); const bg = el('div', 'hbg'); bg.style.backgroundImage = 'url("' + u + '")'; hero.append(bg); }
   hero.append(coverEl(m0, withFile.has(m0.id)), info);
   hero.onclick = () => openRecent(m0);
   hero.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openRecent(m0); } };
