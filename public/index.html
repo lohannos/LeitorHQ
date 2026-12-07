@@ -16,17 +16,80 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-#home{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center;background:radial-gradient(900px 500px at 50% -10%,#232638 0,transparent 70%)}
-.logo{font-size:3rem;line-height:1}
-h1{margin:8px 0 0;font-size:1.7rem;letter-spacing:-.02em}
-p{color:var(--mut);margin:8px 0 0;font-size:.95rem}
-#drop{width:min(540px,100%);padding:52px 24px;border:2px dashed var(--line);border-radius:20px;cursor:pointer;transition:.18s;background:var(--card)}
-#drop:hover,#drop.over{border-color:var(--ac);transform:translateY(-2px)}
-#drop b{display:block;font-size:1.05rem;margin-bottom:6px}
-#drop small{color:var(--mut)}
-#err{color:#ff8a8a;min-height:1.2em;max-width:540px;font-size:.92rem}
-.hint{font-size:.8rem;color:var(--mut)}
+[hidden]{display:none!important}
+#home{height:100%;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;background:var(--bg)}
+.wrap{max-width:1040px;margin:0 auto;padding:18px clamp(16px,4vw,32px) 64px}
+.wrap p{color:var(--mut);margin:8px 0 0;font-size:.92rem;line-height:1.5}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0 26px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.mark{width:44px;height:44px;flex:none;border-radius:10px;display:grid;place-items:center;background:var(--ac);font-size:1.35rem;box-shadow:4px 4px 0 #0007}
+.brand h1{margin:0;font-size:1.3rem;font-weight:800;letter-spacing:-.025em;line-height:1.1}
+.brand small{display:block;color:var(--mut);font-size:.78rem;margin-top:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:10px;font-weight:700;font-size:.92rem;border:1px solid var(--line);background:var(--card);white-space:nowrap}
+.btn.pri{background:var(--ac);color:#1b1b1b;border-color:transparent}
+.btn:hover{filter:brightness(1.1)}
+.btn:active{transform:translateY(1px)}
+button:focus-visible,.hero:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+.link{color:var(--mut);font-size:.84rem;padding:6px 2px;text-decoration:underline;text-underline-offset:3px}
+.link:hover{color:var(--fg)}
+#msg{min-height:0;max-width:640px;font-size:.9rem;line-height:1.45}
+#msg:not(:empty){margin:0 0 18px;padding:11px 14px;border-radius:10px;background:#2a1a1d;color:#ff9a9a;border:1px solid #4a2a30}
+#msg.info:not(:empty){background:#2a2416;color:#f5d58a;border-color:#4a3d1e}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 14px}
+.sec-h h2{margin:0;font-size:1.05rem;font-weight:800;letter-spacing:-.01em}
+
+/* capas */
+.cv{position:relative;aspect-ratio:2/3;border-radius:4px 10px 10px 4px;overflow:hidden;background:#232638;box-shadow:0 12px 28px #000a}
+.cv img{width:100%;height:100%;object-fit:cover;display:block}
+.cv::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0009 0,#fff2 1.5%,#0000 6%)}
+.cv .ph{position:absolute;inset:0;display:grid;place-items:center;font-size:2.2rem}
+.cv .pb{position:absolute;left:0;right:0;bottom:0;height:5px;background:#000b;z-index:1}
+.cv .pb b{display:block;height:100%;background:var(--ac)}
+.badge{position:absolute;top:8px;left:10px;z-index:1;background:#000c;padding:3px 9px;border-radius:999px;font-size:.7rem;font-weight:700}
+
+/* continuar lendo */
+.hero{display:flex;gap:clamp(16px,4vw,32px);padding:clamp(16px,3vw,24px);margin-bottom:36px;border:1px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer}
+.hero:hover{border-color:#454a5e}
+.hero .cv{width:clamp(104px,24vw,170px);flex:none}
+.hero .info{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px;min-width:0;flex:1}
+.hero h3{margin:0;font-size:clamp(1.3rem,4.2vw,2.2rem);font-weight:800;letter-spacing:-.03em;line-height:1.1;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.hero .prow{width:min(380px,100%)}
+.hero .prog{height:6px;border-radius:3px;background:#0d0e13;overflow:hidden}
+.hero .prog b{display:block;height:100%;background:var(--ac)}
+.hero .lbl{display:flex;justify-content:space-between;gap:12px;margin-bottom:8px;color:var(--mut);font-size:.85rem}
+.hero .lbl span:first-child{color:var(--fg)}
+.hero .acts{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+
+/* recentes */
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:28px 18px}
+.item{position:relative;min-width:0}
+.item .open{display:block;width:100%;text-align:left}
+.item .open .cv{transition:transform .18s,box-shadow .18s}
+.item .open:hover .cv{transform:translateY(-4px);box-shadow:0 18px 34px #000c}
+.ct{margin-top:12px;font-size:.9rem;font-weight:700;line-height:1.25;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cm{color:var(--mut);font-size:.78rem;margin-top:3px}
+.x{position:absolute;top:6px;right:6px;z-index:2;width:30px;height:30px;border-radius:50%;background:#000c;display:grid;place-items:center;font-size:1.05rem;line-height:1;opacity:0;transition:opacity .15s}
+.item:hover .x,.x:focus-visible{opacity:1}
+@media (pointer:coarse){.x{opacity:1;width:34px;height:34px}}
+.foot{margin-top:34px!important;font-size:.8rem!important}
+
+/* vazio */
+.empty{text-align:center;padding:clamp(36px,9vw,72px) 20px;border:2px dashed var(--line);border-radius:16px}
+.empty h2{margin:0;font-size:1.4rem;font-weight:800;letter-spacing:-.02em}
+.empty p{max-width:380px;margin:10px auto 22px}
+.stack{position:relative;width:170px;height:132px;margin:0 auto 22px}
+.stack i{position:absolute;bottom:0;width:84px;height:120px;border-radius:3px 8px 8px 3px;background:#252839;border:1px solid var(--line);box-shadow:0 10px 22px #0008}
+.stack i:nth-child(1){left:0;transform:rotate(-9deg)}
+.stack i:nth-child(2){left:43px;bottom:8px;background:var(--ac);border-color:transparent;z-index:1}
+.stack i:nth-child(3){right:0;transform:rotate(9deg)}
+.hint{font-size:.8rem!important}
 kbd{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:.78rem}
+.tips{margin-top:40px}
+
+/* soltar arquivo */
+#dz{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:24px;background:#101116e6;pointer-events:none}
+#dz.on{display:flex}
+#dz div{width:min(520px,100%);padding:56px 24px;text-align:center;font-size:1.2rem;font-weight:800;border:3px dashed var(--ac);border-radius:18px}
 
 #reader{display:none;height:100%;position:relative}
 #view{position:absolute;inset:0;overflow:auto;display:flex;justify-content:center;align-items:flex-start;background:#181a22;cursor:pointer;transition:background .2s}
@@ -80,13 +143,44 @@ html,body{overscroll-behavior:none}
 </head>
 <body>
 <div id="home">
-  <div><div class="logo">📚</div><h1>Leitor de HQ</h1><p>Abra seus arquivos .cbr e .cbz direto no navegador.<br>Tudo roda localmente, nada é enviado a servidores.</p></div>
-  <div id="drop"><b>Arraste um arquivo aqui</b><small>ou clique para escolher (.cbr, .cbz)</small></div>
-  <input id="file" type="file" hidden>
-  <div id="err"></div>
-  <div class="hint" id="ios" style="display:none;max-width:320px">Dica: no Safari, toque em Compartilhar e depois em “Adicionar à Tela de Início” para usar como app, em tela cheia.</div>
-  <div class="hint hd">Atalhos: <kbd>←</kbd> <kbd>→</kbd> navegar · <kbd>Espaço</kbd> rolar/avançar · <kbd>F</kbd> tela cheia · <kbd>M</kbd> menu</div>
+  <div class="wrap">
+    <header class="top">
+      <div class="brand">
+        <div class="mark">📚</div>
+        <div><h1>Leitor de HQ</h1><small>Abre .cbz e .cbr direto no navegador</small></div>
+      </div>
+      <button class="btn pri" id="openBtn">Abrir HQ</button>
+    </header>
+
+    <div id="msg" role="status"></div>
+
+    <section id="lib" hidden>
+      <div class="sec-h"><h2>Continuar lendo</h2></div>
+      <div id="hero" class="hero" role="button" tabindex="0"></div>
+
+      <div id="recents" hidden>
+        <div class="sec-h"><h2>Recentes</h2><button class="link" id="clearAll">Limpar lista</button></div>
+        <div id="grid"></div>
+      </div>
+      <p class="foot">As 8 HQs mais recentes ficam salvas neste navegador para abrir com um toque. As mais antigas continuam na lista, mas pedem o arquivo de novo.</p>
+    </section>
+
+    <section id="empty" class="empty" hidden>
+      <div class="stack"><i></i><i></i><i></i></div>
+      <h2>Sua biblioteca está vazia</h2>
+      <p>Abra um arquivo .cbz ou .cbr. Ele aparece aqui e você continua de onde parou.</p>
+      <button class="btn pri" id="openBtn2">Abrir HQ</button>
+    </section>
+
+    <div class="tips">
+      <p class="hint">Você também pode arrastar o arquivo para esta janela.</p>
+      <p class="hint" id="ios" style="display:none;max-width:340px">No Safari, toque em Compartilhar e depois em “Adicionar à Tela de Início” para usar como app, em tela cheia.</p>
+      <p class="hint hd">Atalhos na leitura: <kbd>←</kbd> <kbd>→</kbd> navegar, <kbd>Espaço</kbd> rolar ou avançar, <kbd>F</kbd> tela cheia, <kbd>M</kbd> menu</p>
+    </div>
+  </div>
 </div>
+<div id="dz"><div>Solte o arquivo para abrir</div></div>
+<input id="file" type="file" hidden>
 
 <div id="reader">
   <div id="view" class="fw"><img id="img" alt=""></div>
@@ -138,7 +232,8 @@ const $ = id => document.getElementById(id);
 const MIME = {jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',gif:'image/gif',avif:'image/avif',bmp:'image/bmp'};
 const sto = {
   get(k){try{return localStorage.getItem(k)}catch(e){return null}},
-  set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  set(k,v){try{localStorage.setItem(k,v)}catch(e){}},
+  del(k){try{localStorage.removeItem(k)}catch(e){}}
 };
 let S = {anim: true, fit: 'fw', rtl: false, bg: 'dark'};
 try { Object.assign(S, JSON.parse(sto.get('hq:settings') || '{}')); } catch (e) {}
@@ -148,8 +243,169 @@ const urls = {};
 const ext = n => (n.split('.').pop() || '').toLowerCase();
 const isImg = n => MIME[ext(n)] && !/(^|[\/\\])(__macosx|\.)/i.test(n);
 const nat = (a, b) => a.path.localeCompare(b.path, undefined, {numeric: true, sensitivity: 'base'});
-const setErr = m => $('err').textContent = m || '';
+const setMsg = (m, info) => { const e = $('msg'); e.textContent = m || ''; e.className = info ? 'info' : ''; };
 
+/* ---------- biblioteca (IndexedDB) ---------- */
+const KEEP_FILES = 8, MAX_RECENTS = 30;
+const DB = (() => {
+  let p;
+  const open = () => p || (p = new Promise((res, rej) => {
+    if (!window.indexedDB) return rej(new Error('IndexedDB indisponível'));
+    const r = indexedDB.open('hq-reader', 1);
+    r.onupgradeneeded = () => { const d = r.result; d.createObjectStore('meta', {keyPath: 'id'}); d.createObjectStore('files', {keyPath: 'id'}); };
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error);
+  }));
+  const run = async (store, mode, fn) => {
+    const db = await open();
+    return new Promise((res, rej) => {
+      const t = db.transaction(store, mode), rq = fn(t.objectStore(store));
+      t.oncomplete = () => res(rq && rq.result);
+      t.onerror = t.onabort = () => rej(t.error);
+    });
+  };
+  return {
+    all: s => run(s, 'readonly', o => o.getAll()),
+    keys: s => run(s, 'readonly', o => o.getAllKeys()),
+    get: (s, k) => run(s, 'readonly', o => o.get(k)),
+    put: (s, v) => run(s, 'readwrite', o => o.put(v)),
+    del: (s, k) => run(s, 'readwrite', o => o.delete(k)),
+    clear: s => run(s, 'readwrite', o => o.clear())
+  };
+})();
+try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
+
+async function makeCover(p) {
+  try {
+    const b = await p.get();
+    const bmp = await createImageBitmap(b.type ? b : new Blob([b], {type: MIME[ext(p.path)]}));
+    const w = 360, h = Math.round(bmp.height * w / bmp.width);
+    const c = document.createElement('canvas'); c.width = w; c.height = Math.min(h, 540);
+    c.getContext('2d').drawImage(bmp, 0, 0, w, h);
+    if (bmp.close) bmp.close();
+    return await new Promise(r => c.toBlob(r, 'image/jpeg', .82));
+  } catch (e) { return null; }
+}
+
+async function registerRecent(f) {
+  const id = key, first = pages[0];
+  try {
+    const prev = await DB.get('meta', id);
+    let have = null;
+    try { have = await DB.get('files', id); } catch (e) {}
+    if (!have) { try { await DB.put('files', {id, file: f}); } catch (e) { console.warn('Sem espaço para guardar o arquivo', e); } }
+    const cover = (prev && prev.cover) || await makeCover(first);
+    await DB.put('meta', {
+      id, name: f.name, size: f.size, pages: pages.length,
+      page: key === id ? Math.max(cur, 0) : (prev ? prev.page : 0),
+      last: Date.now(), cover
+    });
+    await prune();
+  } catch (e) { console.warn('Biblioteca indisponível', e); }
+}
+
+async function saveProgress() {
+  if (!key || cur < 0 || !pages.length) return;
+  try {
+    const m = await DB.get('meta', key);
+    if (m) { m.page = cur; m.pages = pages.length; m.last = Date.now(); await DB.put('meta', m); }
+  } catch (e) {}
+}
+let progT;
+const trackProgress = () => { clearTimeout(progT); progT = setTimeout(saveProgress, 500); };
+addEventListener('pagehide', saveProgress);
+
+async function prune() {
+  const all = (await DB.all('meta')).sort((a, b) => b.last - a.last);
+  const withFile = new Set(await DB.keys('files'));
+  for (let i = 0; i < all.length; i++) {
+    const m = all[i];
+    if (i >= MAX_RECENTS) { await DB.del('meta', m.id); await DB.del('files', m.id); }
+    else if (i >= KEEP_FILES && withFile.has(m.id)) await DB.del('files', m.id);
+  }
+}
+
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function ago(t) {
+  const s = (Date.now() - t) / 1000;
+  if (s < 60) return 'agora';
+  if (s < 3600) return 'há ' + Math.floor(s / 60) + ' min';
+  if (s < 86400) return 'há ' + Math.floor(s / 3600) + ' h';
+  const d = s / 86400;
+  if (d < 2) return 'ontem';
+  if (d < 30) return 'há ' + Math.floor(d) + ' dias';
+  return new Date(t).toLocaleDateString('pt-BR');
+}
+const pct = m => m.pages ? Math.round((m.page + 1) / m.pages * 100) : 0;
+const finished = m => m.pages > 1 && m.page >= m.pages - 1;
+let coverUrls = [];
+
+function coverEl(m, withFile) {
+  const cv = el('div', 'cv');
+  if (m.cover) {
+    const u = URL.createObjectURL(m.cover); coverUrls.push(u);
+    const img = new Image(); img.src = u; img.alt = ''; img.decoding = 'async'; cv.append(img);
+  } else cv.append(el('div', 'ph', '📖'));
+  if (finished(m)) cv.append(el('span', 'badge', 'Concluída'));
+  else if (!withFile) cv.append(el('span', 'badge', 'Reabrir'));
+  const pb = el('div', 'pb'), b = document.createElement('b'); b.style.width = pct(m) + '%'; pb.append(b); cv.append(pb);
+  return cv;
+}
+
+async function renderLib() {
+  let items = [], withFile = new Set();
+  try { items = await DB.all('meta'); withFile = new Set(await DB.keys('files')); } catch (e) {}
+  items.sort((a, b) => b.last - a.last);
+  coverUrls.forEach(u => URL.revokeObjectURL(u)); coverUrls = [];
+  $('lib').hidden = !items.length; $('empty').hidden = !!items.length;
+  if (!items.length) return;
+
+  const m0 = items[0], hero = $('hero');
+  hero.replaceChildren();
+  const info = el('div', 'info'), prow = el('div', 'prow'), lbl = el('div', 'lbl'), prog = el('div', 'prog'), pb = document.createElement('b');
+  pb.style.width = pct(m0) + '%'; prog.append(pb);
+  lbl.append(el('span', '', finished(m0) ? 'Leitura concluída' : 'Página ' + (m0.page + 1) + ' de ' + m0.pages), el('span', '', ago(m0.last)));
+  prow.append(lbl, prog);
+  const acts = el('div', 'acts'), go = el('span', 'btn pri', finished(m0) ? 'Ler de novo' : 'Continuar leitura'), rm = el('button', 'link', 'Remover da lista');
+  rm.onclick = e => { e.stopPropagation(); removeItem(m0); };
+  acts.append(go, rm);
+  info.append(el('h3', '', m0.name.replace(/\.(cbr|cbz|rar|zip)$/i, '')), prow, acts);
+  hero.append(coverEl(m0, withFile.has(m0.id)), info);
+  hero.onclick = () => openRecent(m0);
+  hero.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openRecent(m0); } };
+
+  const rest = items.slice(1);
+  $('recents').hidden = !rest.length;
+  $('grid').replaceChildren(...rest.map(m => {
+    const it = el('div', 'item'), open = el('button', 'open'), x = el('button', 'x', '×');
+    x.setAttribute('aria-label', 'Remover ' + m.name + ' da lista'); x.onclick = () => removeItem(m);
+    open.append(coverEl(m, withFile.has(m.id)), el('div', 'ct', m.name.replace(/\.(cbr|cbz|rar|zip)$/i, '')),
+      el('div', 'cm', finished(m) ? 'Concluída' : 'Página ' + (m.page + 1) + ' de ' + m.pages), el('div', 'cm', ago(m.last)));
+    open.onclick = () => openRecent(m);
+    it.append(open, x);
+    return it;
+  }));
+}
+
+async function openRecent(m) {
+  let rec = null;
+  try { rec = await DB.get('files', m.id); } catch (e) {}
+  if (rec && rec.file) return openFile(rec.file);
+  setMsg('Selecione “' + m.name + '” de novo para continuar de onde parou.', true);
+  $('file').click();
+}
+async function removeItem(m) {
+  if (!confirm('Remover “' + m.name + '” da lista?')) return;
+  try { await DB.del('meta', m.id); await DB.del('files', m.id); } catch (e) {}
+  sto.del(m.id); renderLib();
+}
+$('clearAll').onclick = async () => {
+  if (!confirm('Limpar toda a lista de recentes?')) return;
+  try { (await DB.all('meta')).forEach(m => sto.del(m.id)); await DB.clear('meta'); await DB.clear('files'); } catch (e) {}
+  renderLib();
+};
+
+/* ---------- configurações do leitor ---------- */
 function applySettings() {
   $('view').className = S.fit; $('view').dataset.bg = S.bg;
   $('anim').checked = S.anim; $('sl').style.direction = S.rtl ? 'rtl' : 'ltr';
@@ -165,8 +421,9 @@ document.querySelectorAll('.seg button').forEach(b => b.onclick = () => {
 $('anim').onchange = e => { S.anim = e.target.checked; applySettings(); };
 applySettings();
 
+/* ---------- abrir arquivo ---------- */
 async function openFile(f) {
-  setErr(''); $('load').style.display = 'flex';
+  setMsg(''); $('load').style.display = 'flex';
   try {
     const head = new Uint8Array(await f.slice(0, 8).arrayBuffer());
     const isZip = head[0] === 0x50 && head[1] === 0x4B;
@@ -188,8 +445,9 @@ async function openFile(f) {
     $('home').style.display = 'none'; $('reader').style.display = 'block';
     cur = -1; await show(saved < pages.length ? saved : 0);
     poke();
+    registerRecent(f);
   } catch (e) {
-    console.error(e); setErr(e.message || 'Erro ao abrir o arquivo.');
+    console.error(e); setMsg(e.message || 'Erro ao abrir o arquivo.');
   } finally { $('load').style.display = 'none'; }
 }
 
@@ -235,6 +493,7 @@ async function show(i) {
   $('cnt').textContent = (cur + 1) + ' / ' + pages.length;
   $('prog').style.width = ((cur + 1) / pages.length * 100) + '%';
   sto.set(key, cur);
+  trackProgress();
   busy = false;
   url(cur + 1); url(cur + 2);
   Object.keys(urls).forEach(k => { if (k < cur - 3) { URL.revokeObjectURL(urls[k]); delete urls[k]; } });
@@ -275,7 +534,11 @@ $('view').addEventListener('touchend', e => {
 $('next').onclick = nextP; $('prev').onclick = prevP;
 $('sl').oninput = e => show(parseInt(e.target.value, 10) - 1);
 $('cfgBtn').onclick = () => { $('panel').classList.toggle('open'); poke(); };
-$('back').onclick = () => { R.style.display = 'none'; $('home').style.display = 'flex'; $('panel').classList.remove('open'); };
+$('back').onclick = async () => {
+  clearTimeout(progT); await saveProgress();
+  R.style.display = 'none'; $('home').style.display = 'block'; $('panel').classList.remove('open');
+  renderLib();
+};
 $('full').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
 
 document.addEventListener('keydown', e => {
@@ -290,15 +553,23 @@ document.addEventListener('keydown', e => {
   else if (e.key === 'Escape') $('panel').classList.remove('open');
 });
 
+/* ---------- menu principal ---------- */
 if (!document.documentElement.requestFullscreen) $('full').style.display = 'none';
 if (/iPhone|iPad|iPod/.test(navigator.userAgent) && !navigator.standalone) $('ios').style.display = 'block';
-const drop = $('drop');
-drop.onclick = () => $('file').click();
-$('file').onchange = e => e.target.files[0] && openFile(e.target.files[0]);
-['dragenter', 'dragover'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add('over'); }));
-['dragleave', 'drop'].forEach(t => drop.addEventListener(t, () => drop.classList.remove('over')));
+$('openBtn').onclick = $('openBtn2').onclick = () => $('file').click();
+$('file').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) openFile(f); };
+
+let dragN = 0;
+const hasFiles = e => e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files');
+window.addEventListener('dragenter', e => { if (!hasFiles(e)) return; e.preventDefault(); dragN++; $('dz').classList.add('on'); });
+window.addEventListener('dragleave', e => { if (!hasFiles(e)) return; dragN = Math.max(0, dragN - 1); if (!dragN) $('dz').classList.remove('on'); });
 window.addEventListener('dragover', e => e.preventDefault());
-window.addEventListener('drop', e => { e.preventDefault(); if (e.dataTransfer.files[0]) openFile(e.dataTransfer.files[0]); });
+window.addEventListener('drop', e => {
+  e.preventDefault(); dragN = 0; $('dz').classList.remove('on');
+  if (e.dataTransfer.files[0]) openFile(e.dataTransfer.files[0]);
+});
+
+renderLib();
 </script>
 </body>
 </html>
